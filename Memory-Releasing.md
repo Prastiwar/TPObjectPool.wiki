@@ -8,4 +8,7 @@ TPObjectPool.Dispose();
 
 // Clears, Destroys given pool (with their GameObjects)
 TPObjectPool.ClearPool(string poolName);
+
+// Removes given GameObjects in given pool
+TPObjectPool.RemoveFromPool(string poolName, params GameObject[] gameObjects);
 ```
