@@ -4,14 +4,8 @@
 using TP; // namespace required to have access to TPObjectPool
 
 // Checks if there is pool with given key
-TPObjectPool.HasKey(string poolName);
+TPObjectPool.HasKey(int poolKey);
 
-// Checks if there is any object in given pool
-TPObjectPool.HasAnyObject(string poolName);
-
-// Checks if there is any free object in given pool
-TPObjectPool.HasAnyFreeObject(string poolName);
-
-// Checks if there is any activated object in given pool
-TPObjectPool.HasAnyBusyObject(string poolName);
+// Checks if there is any object in given state in given pool (State auto returns all objects)
+TPObjectPool.HasAnyObject(int poolKey, TPObjectState state = TPObjectState.Auto);
 ```
