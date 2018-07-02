@@ -3,12 +3,10 @@
 ```cs
 using TP; // namespace required to have access to TPObjectPool
 
-// Clears, Destroys every pool stored before (with their GameObjects)
-TPObjectPool.Dispose();
+// Clears, Destroys every pool stored before, destroyObjects controls if objects should be destroyed too
+TPObjectPool.Dispose(bool destroyObjects = true);
+TPObjectPool.Dispose(int poolKey, bool destroyObjects = true);
 
-// Clears, Destroys given pool (with their GameObjects)
-TPObjectPool.ClearPool(string poolName);
-
-// Removes given GameObjects in given pool
-TPObjectPool.RemoveFromPool(string poolName, params GameObject[] gameObjects);
+// Clears pool from deactive (unused) objects
+TPObjectPool.RemoveUnused(int poolKey, bool destroyObjects = true)
 ```
