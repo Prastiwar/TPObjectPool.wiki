@@ -6,14 +6,14 @@ using TP; // namespace required to have access to TPObjectPool
 // Auto state toggles activation of deactive object if don't find, it'll toggle activation of active object
 
 // Toggles activation of first found object with given state
-ToggleActive(int poolKey,
+TPObjectPool.ToggleActive(int poolKey,
              TPObjectState state = TPObjectState.Auto,
              bool createNew = false,
              Vector3? position = null, 
              Quaternion? rotation = null);
 
 // Toggles activation of all found objects with given state
-ToggleActiveAll(int poolKey,
+TPObjectPool.ToggleActiveAll(int poolKey,
                 TPObjectState state = TPObjectState.Auto,
                 Vector3? position = null,
                 Quaternion? rotation = null);
