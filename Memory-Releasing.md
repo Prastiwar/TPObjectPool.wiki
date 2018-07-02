@@ -8,5 +8,5 @@ TPObjectPool.Dispose(bool destroyObjects = true);
 TPObjectPool.Dispose(int poolKey, bool destroyObjects = true);
 
 // Clears pool from deactive (unused) objects
-TPObjectPool.RemoveUnused(int poolKey, bool destroyObjects = true)
+TPObjectPool.RemoveUnused(int poolKey, bool destroyObjects = true);
 ```
