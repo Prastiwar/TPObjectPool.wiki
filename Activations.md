@@ -3,33 +3,15 @@
 ```cs
 using TP; // namespace required to have access to TPObjectPool
 
-// Sets object active lub deactive (value) and you can (but don't have to) set its position or rotation
-TPObjectPool.SetActive(GameObject gameObject, bool value, Vector3 position = null, Quaternion rotation = null);
+// Toggles activation of first found object with given state
+ToggleActive(int poolKey, TPObjectState state = TPObjectState.Auto, bool createNew = false, Vector3? position = null, Quaternion? rotation = null);
 
-// Sets all objects in pool active lub deactive (value) and you can (but don't have to) set its position or rotation
-TPObjectPool.SetActive(string poolName, bool value, Vector3 position = null, Quaternion rotation = null);
-```
+// Toggles activation of all found objects with given state
+ToggleActiveAll(int poolKey, TPObjectState state = TPObjectState.Auto, Vector3? position = null, Quaternion? rotation = null);
 
-_**If you use scripting runtime version before 4.x, you'll need to use coroutine to delay function:**_
-```cs
-// Sets object active lub deactive (value) after delay and you can (but don't have to) set its position or rotation
-TPObjectPool.SetActive(MonoBehaviour mono, GameObject gameObject, float delay, bool value, Vector3 position = null, Quaternion rotation = null)
+// Toggles activation of first found object with given state after delay
+TPObjectPool.ToggleActive(int poolKey, float delay, TPObjectState state = TPObjectState.Auto, bool createNew = false, Vector3? position = null, Quaternion? rotation = null);
 
-// Sets all objects in pool active lub deactive (value) after delay and you can (but don't have to) set its position or rotation
-TPObjectPool.SetActive(MonoBehaviour mono, string poolName, float delay, bool value, Vector3 position = null, Quaternion rotation = null);
-
-// Sets object active lub deactive (value) after delay and you can (but don't have to) set its position or rotation
-StartCoroutine(TPObjectPool.SetActive(GameObject gameObject, float delay, bool value, Vector3 position = null, Quaternion rotation = null));
-
-// Sets all objects in pool active lub deactive (value) after delay and you can (but don't have to) set its position or rotation
-StartCoroutine(TPObjectPool.SetActive(string poolName, float delay, bool value, Vector3 position = null, Quaternion rotation = null));
-```
-
-_**If you use scripting runtime version 4.x or newer, you'll can use asynchronous method to delay function:**_
-```cs
-// Sets object active lub deactive (value) after delay and you can (but don't have to) set its position or rotation
-TPObjectPool.SetActive(GameObject gameObject, float delay, bool value, Vector3 position = null, Quaternion rotation = null);
-
-// Sets all objects in pool active lub deactive (value) after delay and you can (but don't have to) set its position or rotation
-TPObjectPool.SetActive(string poolName, float delay, bool value, Vector3 position = null, Quaternion rotation = null);
+// Toggles activation of all found objects with given state after delay
+TPObjectPool.ToggleActiveAll(int poolKey, float delay, TPObjectState state = TPObjectState.Auto, Vector3? position = null, Quaternion? rotation = null);
 ```
