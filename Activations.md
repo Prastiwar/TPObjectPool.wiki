@@ -1,5 +1,3 @@
-### If you have stored objects in pool, you can use SetActive true/false instead of destroying/instantiating
-
 ```cs
 using TP; // namespace required to have access to TPObjectPool
 
