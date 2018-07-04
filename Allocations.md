@@ -3,9 +3,12 @@
 ```cs
 using TP; // namespace required to have access to TPObjectPool
 
-// Creates or adds to existing pool with its unique key with GameObjects.
-TPObjectPool.AddToPool(string poolName, params GameObject[] gameObjects);
+// Creates pool with its unique key with pool objects
+// capacity -> Additional capacity to stack (final is capacity + objects length)
+TPObjectPool.CreatePool(int poolKey, int capacity = 10, params GameObject[] poolObjects);
 
-// Creates or adds to existing pool with its unique key with GameObjects copies of given length.
-TPObjectPool.AddToPool(string poolName, GameObject gameObject, int length);
+
+// Creates pool with its unique key with multiplied pool objects by length
+// capacity -> Additional capacity to stack (final is capacity + objects length)
+TPObjectPool.CreatePool(int poolKey, GameObject poolObject, int length, int capacity = 10)
 ```
