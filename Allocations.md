@@ -1,5 +1,3 @@
-### Before you'll use pooled object, you need to allocate them in memory. These functions will Instantiate your GameObjects (prefabs or not), deactive them and store in memory as well.
-
 ```cs
 using TP; // namespace required to have access to TPObjectPool
 
