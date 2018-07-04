@@ -13,8 +13,8 @@ public class MyScript : MonoBehaviour
 
     private void Awake()
     {
-        TPObjectPool.AddToPool(MyPoolKey, gameObjectPrefabs); // pool with your gameObjectPrefabs
-        TPObjectPool.AddToPool(MyBulletsKey, bulletPrefab, 10); // 10 bullets in one pool
+        TPObjectPool.CreatePool(MyPoolKey, 0, gameObjectPrefabs);
+        TPObjectPool.CreatePool(MyBulletsKey, bulletPrefab, 100);
         InvokeRepeating("SpawnObject", 1, 1); // active some object every second
     }
 
@@ -31,15 +31,16 @@ public class MyScript : MonoBehaviour
         Quaternion rotation = Quaternion.LookRotation(relativePos); // look forward
         // Sets deactivated bullet active from firepoint, with look at given pos
         // (if there is no that object in pool - create new one)
-        TPObjectPool.ToggleActive(MyBulletsKey, TPObjectState.Deactive, true, firePoint.position, rotation);
-        TPObjectPool.Peek(MyBulletsKey, TPObjectState.Active).GetComponent<Rigidbody>().AddForce(Vector3.forward); // just shot
+        var bullet = TPObjectPool.PopObject(MyBulletsKey, TPObjectState.Deactive, true);
+        TPObjectPool.ToggleActive(MyBulletsKey, bullet, firePoint.position, rotation, false);
+        bullet.GetComponent<Rigidbody>().AddForce(Vector3.forward); // just shot
+        TPObjectPool.ToggleActive(MyBulletsKey, 1.5f, bullet, true); // after 1.5s bullet will deactive and push to pool again
     }
 
     private void SpawnObject()
     {
         int randIndex = Random.Range(0, spawnPoints.Length); // Get random position from spawnpoints
-        TPObjectPool.ToggleActive(MyPoolKey, TPObjectState.Deactive, true, spawnPoints[randIndex].position); // sets object active on random position
-        TPObjectPool.ToggleActive(MyPoolKey, 5, TPObjectState.Active, false); // object'll be deactivated after 5 seconds.
+        TPObjectPool.ToggleActive(MyPoolKey, TPObjectState.Deactive, spawnPoints[randIndex].position, true); // sets object active on random position (create new if doesnt exist)
     }
 }
 ```
