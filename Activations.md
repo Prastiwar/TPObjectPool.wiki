@@ -5,31 +5,23 @@ using TP; // namespace required to have access to TPObjectPool
 
 // Auto state toggles activation of deactive object if don't find, it'll toggle activation of active object
 
-// Toggles activation of first found object with given state
-TPObjectPool.ToggleActive(int poolKey,
-             TPObjectState state = TPObjectState.Auto,
-             bool createNew = false,
-             Vector3? position = null, 
-             Quaternion? rotation = null);
+// pushObject -> Should push object to pool after toggle activation?
+TPObjectPool.ToggleActive(int poolKey, GameObject poolObject, bool pushObject = false);
+TPObjectPool.ToggleActive(int poolKey, GameObject poolObject, Vector3 position, Quaternion rotation, bool pushObject = false);
+TPObjectPool.ToggleActive(int poolKey, GameObject poolObject, Vector3 position, bool pushObject = false);
+TPObjectPool.ToggleActive(int poolKey, GameObject poolObject, Quaternion rotation, bool pushObject = false);
 
-// Toggles activation of all found objects with given state
-TPObjectPool.ToggleActiveAll(int poolKey,
-                TPObjectState state = TPObjectState.Auto,
-                Vector3? position = null,
-                Quaternion? rotation = null);
+// Toggles active of first found object with given state
+// state -> State of searched object to be toggled
+// createNew -> Should create new object if none found?
+TPObjectPool.ToggleActive(int poolKey, TPObjectState state, bool createNew = false);
+TPObjectPool.ToggleActive(int poolKey, TPObjectState state, Vector3 position, Quaternion rotation, bool createNew = false);
+TPObjectPool.ToggleActive(int poolKey, TPObjectState state, Vector3 position, bool createNew = false);
+TPObjectPool.ToggleActive(int poolKey, TPObjectState state, Quaternion rotation, bool createNew = false);
 
-// Toggles activation of first found object with given state after delay
-TPObjectPool.ToggleActive(int poolKey,
-                          float delay,
-                          TPObjectState state = TPObjectState.Auto,
-                          bool createNew = false,
-                          Vector3? position = null,
-                          Quaternion? rotation = null);
-
-// Toggles activation of all found objects with given state after delay
-TPObjectPool.ToggleActiveAll(int poolKey,
-                             float delay,
-                             TPObjectState state = TPObjectState.Auto,
-                             Vector3? position = null,
-                             Quaternion? rotation = null);
+// Toggles active all found objects of given state
+TPObjectPool.ToggleActiveAll(int poolKey, TPObjectState state);
+TPObjectPool.ToggleActiveAll(int poolKey, TPObjectState state, Vector3 position, Quaternion rotation);
+TPObjectPool.ToggleActiveAll(int poolKey, TPObjectState state, Vector3 position);
+TPObjectPool.ToggleActiveAll(int poolKey, TPObjectState state, Quaternion rotation);
 ```
